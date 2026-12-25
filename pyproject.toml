@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lisaba-envelope"
+version = "0.1.0"
+description = "Read the error envelope the licensing engine and the gateways answer with: the sentence for a person, the code to branch on"
+authors = [
+  { name = "Kionowo", email = "support@lisaba.dev" }
+]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+readme = "README.md"
+# 3.12 to 3.14, each tested by the CI.
+requires-python = ">=3.12,<3.15"
+keywords = ["error", "envelope", "http", "licensing", "api"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+]
+# Nothing at all. A terminal client and the servers read the same envelope;
+# whatever this required, every one of them would carry.
+dependencies = []
+
+[project.optional-dependencies]
+test = [
+  "pytest>=7.3.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/kionowo/lisaba-envelope"
+Documentation = "https://github.com/kionowo/lisaba-envelope#readme"
+Changelog = "https://github.com/kionowo/lisaba-envelope/blob/main/CHANGELOG.md"
+Issues = "https://github.com/kionowo/lisaba-envelope/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
